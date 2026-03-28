@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap');
+
+.lux-root {
+  min-height: 100vh;
+  background: #0e0b05;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Ambient orbs */
+.lux-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.18;
+}
+.lux-orb-1 {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, #c9a84c 0%, transparent 70%);
+  top: -80px;
+  right: -60px;
+}
+.lux-orb-2 {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, #7a5e20 0%, transparent 70%);
+  bottom: -60px;
+  left: -40px;
+}
+
+/* Card */
+.lux-card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(145deg, #1a1409 0%, #12100a 60%, #0e0c07 100%);
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  border-radius: 20px;
+  padding: 28px 26px 22px;
+  box-shadow:
+    0 0 0 1px rgba(201, 168, 76, 0.06),
+    0 8px 40px rgba(0, 0, 0, 0.7),
+    0 2px 12px rgba(201, 168, 76, 0.08);
+}
+
+/* Header row */
+.lux-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.lux-icon-wrap {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #2a2010 0%, #1e1809 100%);
+  border: 1px solid rgba(201, 168, 76, 0.30);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(201, 168, 76, 0.12);
+}
+
+.lux-header-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lux-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #e8d49a;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.lux-subtitle {
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(201, 168, 76, 0.55);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Premium badge */
+.lux-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #c9a84c;
+  background: rgba(201, 168, 76, 0.08);
+  border: 1px solid rgba(201, 168, 76, 0.22);
+  border-radius: 20px;
+  padding: 3px 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Divider */
+.lux-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.22), transparent);
+  margin: 20px 0;
+}
+
+/* Description */
+.lux-description {
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(232, 212, 154, 0.58);
+  font-weight: 300;
+  margin: 0 0 22px;
+  letter-spacing: 0.01em;
+}
+
+/* Suggestions label */
+.lux-suggest-label {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(201, 168, 76, 0.65);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+/* Chips */
+.lux-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.lux-chip {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(232, 212, 154, 0.72);
+  background: rgba(201, 168, 76, 0.07);
+  border: 1px solid rgba(201, 168, 76, 0.20);
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.lux-chip:hover {
+  background: rgba(201, 168, 76, 0.13);
+  border-color: rgba(201, 168, 76, 0.38);
+  color: #e8d49a;
+}
+
+.lux-chip-active {
+  background: rgba(201, 168, 76, 0.16);
+  border-color: rgba(201, 168, 76, 0.50);
+  color: #e8d49a;
+}
+
+/* Input area */
+.lux-input-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.lux-textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(201, 168, 76, 0.20);
+  border-radius: 14px;
+  padding: 14px 50px 14px 16px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  color: rgba(232, 212, 154, 0.80);
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+  line-height: 1.55;
+}
+
+.lux-textarea::placeholder {
+  color: rgba(201, 168, 76, 0.28);
+}
+
+.lux-textarea:focus {
+  border-color: rgba(201, 168, 76, 0.45);
+  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.06), 0 2px 12px rgba(0,0,0,0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Send button */
+.lux-send {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, #c9a84c 0%, #a07d2c 100%);
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 2px 8px rgba(201, 168, 76, 0.30);
+}
+
+.lux-send:hover {
+  opacity: 0.88;
+  transform: scale(1.05);
+}
+
+/* Cost badge */
+.lux-cost-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(201, 168, 76, 0.06);
+  border: 1px solid rgba(201, 168, 76, 0.16);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(232, 212, 154, 0.55);
+  letter-spacing: 0.01em;
+}
+
+.lux-cost-amount {
+  font-weight: 500;
+  color: #c9a84c;
+}
