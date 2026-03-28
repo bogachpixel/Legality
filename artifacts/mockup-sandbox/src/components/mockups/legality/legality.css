@@ -172,78 +172,72 @@
 
 /* ── FOOTER ── */
 .lp-footer {
-  padding: 24px 24px 28px;
+  padding: 20px 24px 26px;
   flex-shrink: 0;
 }
 
-/* Cost badge */
-.lp-cost-badge {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  /* dark bronze glass */
-  background: linear-gradient(135deg, rgba(90, 50, 8, 0.10) 0%, rgba(70, 38, 5, 0.07) 100%);
-  border: 1px solid rgba(130, 80, 20, 0.26);
-  border-radius: 10px;
-  padding: 9px 14px;
-  margin-bottom: 10px;
-  font-size: 12.5px;
-  font-weight: 300;
-  color: rgba(75, 45, 8, 0.65);
-  font-family: 'Inter', sans-serif;
-  box-shadow: 0 1px 4px rgba(80, 40, 5, 0.07);
-}
-
-.lp-cost-val {
-  font-weight: 500;
-  color: #7a4d14;
-}
-
-/* ── INPUT ── */
+/* ── INPUT WRAP — premium container ── */
 .lp-input-wrap {
   position: relative;
+  background: linear-gradient(160deg, rgba(255,252,244,0.88) 0%, rgba(249,241,226,0.82) 100%);
+  border: 1px solid rgba(130, 80, 20, 0.28);
+  border-radius: 18px;
+  padding: 14px 16px 48px;
+  margin-bottom: 10px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.90) inset,
+    0 -1px 0 rgba(130,80,20,0.06) inset,
+    0 6px 24px rgba(90, 50, 8, 0.11),
+    0 2px 6px rgba(90, 50, 8, 0.07);
+  transition: border-color 0.22s, box-shadow 0.22s;
+}
+
+.lp-input-wrap:focus-within {
+  border-color: rgba(130, 80, 20, 0.50);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.90) inset,
+    0 0 0 3px rgba(130, 80, 20, 0.08),
+    0 8px 28px rgba(90, 50, 8, 0.13);
+}
+
+/* Floating label at top-left */
+.lp-input-label {
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(107, 63, 16, 0.48);
+  margin-bottom: 10px;
+  font-family: 'Inter', sans-serif;
 }
 
 .lp-textarea {
   width: 100%;
-  background: rgba(255, 252, 244, 0.75);
-  border: 1px solid rgba(130, 80, 20, 0.26);
-  border-radius: 16px;
-  padding: 14px 52px 14px 18px;
-  font-size: 13px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 13.5px;
   font-family: 'Inter', sans-serif;
   font-weight: 300;
-  color: rgba(50, 28, 4, 0.85);
+  color: rgba(45, 24, 4, 0.88);
   resize: none;
   outline: none;
   box-sizing: border-box;
-  line-height: 1.6;
-  transition: border-color 0.2s, box-shadow 0.2s;
-  box-shadow:
-    0 1px 0 rgba(255,255,255,0.80) inset,
-    0 2px 8px rgba(90, 50, 8, 0.07);
+  line-height: 1.65;
 }
 
 .lp-textarea::placeholder {
-  color: rgba(140, 90, 25, 0.38);
+  color: rgba(140, 90, 25, 0.35);
 }
 
-.lp-textarea:focus {
-  border-color: rgba(130, 80, 20, 0.48);
-  box-shadow:
-    0 0 0 3px rgba(130, 80, 20, 0.09),
-    0 1px 0 rgba(255,255,255,0.80) inset;
-  background: rgba(255, 253, 246, 0.92);
-}
-
-/* Send button — dark bronze */
+/* Send button — positioned bottom-right inside the container */
 .lp-send {
   position: absolute;
-  bottom: 10px;
-  right: 10px;
+  bottom: 12px;
+  right: 12px;
   width: 36px;
   height: 36px;
-  background: linear-gradient(145deg, #7a4d14 0%, #4e2e07 100%);
+  background: linear-gradient(145deg, #7a4d14 0%, #4a2c07 100%);
   border: none;
   border-radius: 11px;
   display: flex;
@@ -252,11 +246,29 @@
   cursor: pointer;
   transition: opacity 0.18s, transform 0.18s;
   box-shadow:
-    0 3px 10px rgba(60, 30, 5, 0.38),
-    0 1px 0 rgba(180, 120, 50, 0.35) inset;
+    0 4px 12px rgba(55, 28, 4, 0.40),
+    0 1px 0 rgba(190, 130, 55, 0.30) inset;
 }
 
 .lp-send:hover {
-  opacity: 0.88;
+  opacity: 0.86;
   transform: scale(1.05);
+}
+
+/* ── COST BADGE — whisper small ── */
+.lp-cost-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 2px;
+  font-size: 11px;
+  font-weight: 300;
+  color: rgba(100, 62, 14, 0.42);
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.lp-cost-val {
+  font-weight: 400;
+  color: rgba(120, 72, 16, 0.60);
 }
