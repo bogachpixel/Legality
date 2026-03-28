@@ -19,95 +19,89 @@ export function LegalityPage() {
   };
 
   return (
-    <div className="lux-root">
-      <div className="lux-noise" />
+    <div className="lp-root">
+      <div className="lp-noise" />
 
-      <div className="lux-card">
-        {/* Top accent line */}
-        <div className="lux-top-accent" />
-
-        {/* Header */}
-        <div className="lux-header">
-          <div className="lux-icon-wrap">
-            {/* Scales of justice */}
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3v18M12 3l-7 4.5v5c0 2.5 1.5 4.5 3.5 5.5M12 3l7 4.5v5c0 2.5-1.5 4.5-3.5 5.5" stroke="#8B6914" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M5 7.5l-3 5h6l-3-5zM19 7.5l-3 5h6l-3-5z" stroke="#8B6914" strokeWidth="1.4" strokeLinejoin="round"/>
+      {/* ── Hero header ── */}
+      <header className="lp-header">
+        <div className="lp-header-inner">
+          <div className="lp-icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3l-7 4v5c0 3.3 2 6.3 5 7.7 1 .5 2 .8 2 .8s1-.3 2-.8c3-1.4 5-4.4 5-7.7V7l-7-4z" stroke="#6b3f10" strokeWidth="1.5" strokeLinejoin="round" fill="rgba(107,63,16,0.08)"/>
+              <path d="M8 12l2.5 2.5L16 9" stroke="#8B5A1A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
-          <div className="lux-header-text">
-            <span className="lux-title">Легальность</span>
-            <span className="lux-subtitle">Юридическая экспертиза</span>
+          <div>
+            <h1 className="lp-title">Легальность</h1>
+            <p className="lp-tagline">Юридическая экспертиза</p>
           </div>
-          {/* Sparkle star */}
-          <div className="lux-star-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2l2.2 7.8H22l-6.5 4.7 2.5 7.8L12 17.5l-6 4.8 2.5-7.8L2 9.8h7.8L12 2z" stroke="#B8922A" strokeWidth="1.4" fill="none"/>
-            </svg>
+          <div className="lp-badge-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2l1.8 7.2 7.2 1.8-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2z" fill="#7a4d14"/></svg>
           </div>
         </div>
 
-        {/* Ornament divider */}
-        <div className="lux-ornament">
-          <div className="lux-orn-line" />
-          <div className="lux-orn-diamond" />
-          <div className="lux-orn-line" />
+        {/* Bronze ornament */}
+        <div className="lp-ornament">
+          <div className="lp-orn-line" />
+          <div className="lp-orn-diamond" />
+          <div className="lp-orn-line" />
         </div>
 
         {/* Description */}
-        <p className="lux-description">
-          Профессиональная правовая экспертиза по вопросам лицензирования,
-          юрисдикции и международного права. Ответы верифицированы
+        <p className="lp-desc">
+          Получите экспертный правовой анализ по вопросам легальности,
+          лицензирования и международной юрисдикции. Ответы верифицированы
           сертифицированными юристами.
         </p>
+      </header>
 
+      {/* ── Main content ── */}
+      <main className="lp-main">
         {/* Suggestions label */}
-        <p className="lux-suggest-label">Задайте вопрос по легальности:</p>
+        <p className="lp-label">Задайте вопрос по легальности:</p>
 
-        {/* Suggestion chips */}
-        <div className="lux-chips">
+        {/* Chips */}
+        <div className="lp-chips">
           {SUGGESTIONS.map((s) => (
             <button
               key={s}
-              className={`lux-chip ${active === s ? "lux-chip-active" : ""}`}
+              className={`lp-chip ${active === s ? "lp-chip-active" : ""}`}
               onClick={() => handleSuggestion(s)}
             >
               {s}
             </button>
           ))}
         </div>
+      </main>
 
-        {/* Thin section divider */}
-        <div className="lux-section-line" />
-
-        {/* Input area */}
-        <div className="lux-input-wrap">
-          <textarea
-            className="lux-textarea"
-            placeholder="Задайте вопрос по легальности..."
-            value={value}
-            onChange={(e) => setValue(e.target.value)}
-            rows={3}
-          />
-          <button className="lux-send" aria-label="Отправить">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-              <path d="M22 2L11 13" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M22 2L15 22l-4-9-9-4 20-7z" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-        </div>
-
-        {/* Cost badge — sparkle icon matching user's screenshot */}
-        <div className="lux-cost-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="lux-sparkle">
-            <path d="M12 2l1.8 7.2 7.2 1.8-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2z" fill="#B8922A"/>
+      {/* ── Footer: input + cost ── */}
+      <footer className="lp-footer">
+        <div className="lp-cost-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24">
+            <path d="M12 2l1.8 7.2 7.2 1.8-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2z" fill="#8B5A1A"/>
           </svg>
           <span>
             Стоимость этого ответа:{" "}
-            <span className="lux-cost-amount">0.2 InCoin</span>
+            <span className="lp-cost-val">0.2 InCoin</span>
           </span>
         </div>
-      </div>
+
+        <div className="lp-input-wrap">
+          <textarea
+            className="lp-textarea"
+            placeholder="Задайте вопрос по легальности..."
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            rows={2}
+          />
+          <button className="lp-send" aria-label="Отправить">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M22 2L15 22l-4-9-9-4 20-7z" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </footer>
     </div>
   );
 }
