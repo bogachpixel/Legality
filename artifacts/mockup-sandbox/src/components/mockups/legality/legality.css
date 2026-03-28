@@ -1,74 +1,75 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
 
+/* ===== ROOT ===== */
 .lux-root {
   min-height: 100vh;
-  background: #0e0b05;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 10%, rgba(212, 185, 120, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 90%, rgba(180, 148, 80, 0.12) 0%, transparent 55%),
+    linear-gradient(160deg, #f5ede0 0%, #ede3d4 35%, #e8d9c6 65%, #f0e6d6 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px 20px;
+  padding: 36px 20px;
   position: relative;
   overflow: hidden;
   font-family: 'Inter', sans-serif;
 }
 
-/* Ambient orbs */
-.lux-orb {
+/* Subtle noise texture overlay */
+.lux-noise {
   position: absolute;
-  border-radius: 50%;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   pointer-events: none;
-  filter: blur(80px);
-  opacity: 0.18;
-}
-.lux-orb-1 {
-  width: 340px;
-  height: 340px;
-  background: radial-gradient(circle, #c9a84c 0%, transparent 70%);
-  top: -80px;
-  right: -60px;
-}
-.lux-orb-2 {
-  width: 260px;
-  height: 260px;
-  background: radial-gradient(circle, #7a5e20 0%, transparent 70%);
-  bottom: -60px;
-  left: -40px;
+  opacity: 0.6;
 }
 
-/* Card */
+/* ===== CARD ===== */
 .lux-card {
   position: relative;
   width: 100%;
   max-width: 380px;
-  background: linear-gradient(145deg, #1a1409 0%, #12100a 60%, #0e0c07 100%);
-  border: 1px solid rgba(201, 168, 76, 0.22);
-  border-radius: 20px;
-  padding: 28px 26px 22px;
+  background: linear-gradient(155deg, rgba(255,253,248,0.95) 0%, rgba(250,244,234,0.90) 50%, rgba(246,238,225,0.92) 100%);
+  border-radius: 22px;
+  border: 1px solid rgba(184, 146, 42, 0.22);
+  padding: 0 0 20px;
+  overflow: hidden;
   box-shadow:
-    0 0 0 1px rgba(201, 168, 76, 0.06),
-    0 8px 40px rgba(0, 0, 0, 0.7),
-    0 2px 12px rgba(201, 168, 76, 0.08);
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 20px 60px rgba(120, 90, 20, 0.18),
+    0 6px 20px rgba(150, 110, 30, 0.10),
+    0 1px 4px rgba(100, 70, 10, 0.08);
 }
 
-/* Header row */
-.lux-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* ===== TOP GOLD ACCENT ===== */
+.lux-top-accent {
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #c9a84c 25%, #e8c96a 50%, #c9a84c 75%, transparent 100%);
   margin-bottom: 0;
 }
 
+/* ===== HEADER ===== */
+.lux-header {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 22px 24px 0;
+}
+
 .lux-icon-wrap {
-  width: 44px;
-  height: 44px;
-  background: linear-gradient(135deg, #2a2010 0%, #1e1809 100%);
-  border: 1px solid rgba(201, 168, 76, 0.30);
-  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(145deg, #fdf8ef 0%, #f5ecda 100%);
+  border: 1px solid rgba(184, 146, 42, 0.30);
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(201, 168, 76, 0.12);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.8) inset,
+    0 2px 8px rgba(140, 100, 20, 0.12);
 }
 
 .lux-header-text {
@@ -80,131 +81,153 @@
 
 .lux-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 500;
-  color: #e8d49a;
+  color: #3d2c0e;
   letter-spacing: 0.02em;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .lux-subtitle {
-  font-size: 11px;
-  font-weight: 300;
-  color: rgba(201, 168, 76, 0.55);
-  letter-spacing: 0.06em;
+  font-size: 10.5px;
+  font-weight: 400;
+  color: rgba(139, 105, 20, 0.65);
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
-/* Premium badge */
-.lux-badge {
+.lux-star-icon {
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* ===== ORNAMENT DIVIDER ===== */
+.lux-ornament {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  font-weight: 500;
-  color: #c9a84c;
-  background: rgba(201, 168, 76, 0.08);
-  border: 1px solid rgba(201, 168, 76, 0.22);
-  border-radius: 20px;
-  padding: 3px 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  gap: 8px;
+  padding: 18px 24px 0;
 }
 
-/* Divider */
-.lux-divider {
+.lux-orn-line {
+  flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.22), transparent);
-  margin: 20px 0;
+  background: linear-gradient(90deg, transparent, rgba(184, 146, 42, 0.35), rgba(184, 146, 42, 0.35));
+}
+.lux-orn-line:last-child {
+  background: linear-gradient(90deg, rgba(184, 146, 42, 0.35), rgba(184, 146, 42, 0.35), transparent);
 }
 
-/* Description */
+.lux-orn-diamond {
+  width: 6px;
+  height: 6px;
+  background: #c9a84c;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+
+/* ===== DESCRIPTION ===== */
 .lux-description {
-  font-size: 13px;
-  line-height: 1.65;
-  color: rgba(232, 212, 154, 0.58);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: rgba(80, 55, 15, 0.62);
   font-weight: 300;
-  margin: 0 0 22px;
+  margin: 16px 24px 0;
   letter-spacing: 0.01em;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
 }
 
-/* Suggestions label */
+/* ===== SUGGESTIONS LABEL ===== */
 .lux-suggest-label {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 400;
-  color: rgba(201, 168, 76, 0.65);
-  letter-spacing: 0.07em;
+  color: rgba(100, 70, 10, 0.55);
+  letter-spacing: 0.10em;
   text-transform: uppercase;
-  margin: 0 0 12px;
+  margin: 20px 24px 11px;
+  font-family: 'Inter', sans-serif;
 }
 
-/* Chips */
+/* ===== CHIPS ===== */
 .lux-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
+  gap: 7px;
+  padding: 0 24px;
 }
 
 .lux-chip {
   font-size: 12px;
   font-weight: 400;
-  color: rgba(232, 212, 154, 0.72);
-  background: rgba(201, 168, 76, 0.07);
-  border: 1px solid rgba(201, 168, 76, 0.20);
+  color: rgba(80, 55, 15, 0.72);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(184, 146, 42, 0.28);
   border-radius: 20px;
   padding: 6px 14px;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.2s ease;
   font-family: 'Inter', sans-serif;
   letter-spacing: 0.01em;
   white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(100, 70, 10, 0.06);
 }
 
 .lux-chip:hover {
-  background: rgba(201, 168, 76, 0.13);
-  border-color: rgba(201, 168, 76, 0.38);
-  color: #e8d49a;
+  background: rgba(201, 168, 76, 0.14);
+  border-color: rgba(184, 146, 42, 0.50);
+  color: #5a3e08;
+  box-shadow: 0 2px 8px rgba(140, 100, 20, 0.14);
 }
 
 .lux-chip-active {
-  background: rgba(201, 168, 76, 0.16);
-  border-color: rgba(201, 168, 76, 0.50);
-  color: #e8d49a;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.18) 0%, rgba(180, 140, 50, 0.12) 100%);
+  border-color: rgba(184, 146, 42, 0.55);
+  color: #5a3e08;
+  box-shadow: 0 2px 8px rgba(140, 100, 20, 0.18);
 }
 
-/* Input area */
+/* ===== THIN SECTION LINE ===== */
+.lux-section-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 146, 42, 0.20), transparent);
+  margin: 20px 24px 18px;
+}
+
+/* ===== INPUT AREA ===== */
 .lux-input-wrap {
   position: relative;
-  margin-bottom: 12px;
+  margin: 0 24px 10px;
 }
 
 .lux-textarea {
   width: 100%;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(201, 168, 76, 0.20);
+  background: rgba(255, 252, 245, 0.80);
+  border: 1px solid rgba(184, 146, 42, 0.28);
   border-radius: 14px;
-  padding: 14px 50px 14px 16px;
+  padding: 13px 50px 13px 16px;
   font-size: 13px;
   font-family: 'Inter', sans-serif;
   font-weight: 300;
-  color: rgba(232, 212, 154, 0.80);
+  color: rgba(60, 40, 8, 0.82);
   resize: none;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   box-sizing: border-box;
-  line-height: 1.55;
+  line-height: 1.6;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 2px 6px rgba(100, 70, 10, 0.05);
 }
 
 .lux-textarea::placeholder {
-  color: rgba(201, 168, 76, 0.28);
+  color: rgba(160, 120, 40, 0.40);
 }
 
 .lux-textarea:focus {
-  border-color: rgba(201, 168, 76, 0.45);
-  box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.06), 0 2px 12px rgba(0,0,0,0.4);
-  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(184, 146, 42, 0.52);
+  box-shadow: 0 0 0 3px rgba(184, 146, 42, 0.09), 0 1px 0 rgba(255,255,255,0.8) inset;
+  background: rgba(255, 253, 247, 0.95);
 }
 
 /* Send button */
@@ -214,7 +237,7 @@
   right: 10px;
   width: 34px;
   height: 34px;
-  background: linear-gradient(135deg, #c9a84c 0%, #a07d2c 100%);
+  background: linear-gradient(145deg, #c9a84c 0%, #9e7b23 100%);
   border: none;
   border-radius: 10px;
   display: flex;
@@ -222,30 +245,38 @@
   justify-content: center;
   cursor: pointer;
   transition: opacity 0.18s ease, transform 0.18s ease;
-  box-shadow: 0 2px 8px rgba(201, 168, 76, 0.30);
+  box-shadow: 0 3px 10px rgba(160, 120, 30, 0.38), 0 1px 0 rgba(220,180,80,0.4) inset;
 }
 
 .lux-send:hover {
   opacity: 0.88;
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
-/* Cost badge */
+/* ===== COST BADGE ===== */
 .lux-cost-badge {
   display: flex;
   align-items: center;
-  gap: 7px;
-  background: rgba(201, 168, 76, 0.06);
-  border: 1px solid rgba(201, 168, 76, 0.16);
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(201, 168, 76, 0.10) 0%, rgba(180, 140, 50, 0.07) 100%);
+  border: 1px solid rgba(184, 146, 42, 0.24);
   border-radius: 10px;
   padding: 9px 14px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 300;
-  color: rgba(232, 212, 154, 0.55);
+  color: rgba(80, 55, 10, 0.65);
   letter-spacing: 0.01em;
+  margin: 0 24px;
+  box-shadow: 0 1px 4px rgba(100, 70, 10, 0.06);
+  font-family: 'Inter', sans-serif;
+}
+
+.lux-sparkle {
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(180,140,30,0.3));
 }
 
 .lux-cost-amount {
   font-weight: 500;
-  color: #c9a84c;
+  color: #9e7b23;
 }

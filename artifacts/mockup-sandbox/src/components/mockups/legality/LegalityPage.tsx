@@ -20,53 +20,45 @@ export function LegalityPage() {
 
   return (
     <div className="lux-root">
-      {/* Ambient background orbs */}
-      <div className="lux-orb lux-orb-1" />
-      <div className="lux-orb lux-orb-2" />
+      <div className="lux-noise" />
 
       <div className="lux-card">
+        {/* Top accent line */}
+        <div className="lux-top-accent" />
+
         {/* Header */}
         <div className="lux-header">
           <div className="lux-icon-wrap">
+            {/* Scales of justice */}
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 3L4 7v5c0 5 3.6 9.7 8 10.9C16.4 21.7 20 17 20 12V7l-8-4z"
-                stroke="#C9A84C"
-                strokeWidth="1.6"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M9 12l2 2 4-4"
-                stroke="#C9A84C"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+              <path d="M12 3v18M12 3l-7 4.5v5c0 2.5 1.5 4.5 3.5 5.5M12 3l7 4.5v5c0 2.5-1.5 4.5-3.5 5.5" stroke="#8B6914" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M5 7.5l-3 5h6l-3-5zM19 7.5l-3 5h6l-3-5z" stroke="#8B6914" strokeWidth="1.4" strokeLinejoin="round"/>
             </svg>
           </div>
           <div className="lux-header-text">
             <span className="lux-title">Легальность</span>
-            <span className="lux-subtitle">Юридическая консультация</span>
+            <span className="lux-subtitle">Юридическая экспертиза</span>
           </div>
-          <div className="lux-badge">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
-                fill="#C9A84C"
-              />
+          {/* Sparkle star */}
+          <div className="lux-star-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2l2.2 7.8H22l-6.5 4.7 2.5 7.8L12 17.5l-6 4.8 2.5-7.8L2 9.8h7.8L12 2z" stroke="#B8922A" strokeWidth="1.4" fill="none"/>
             </svg>
-            Premium
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="lux-divider" />
+        {/* Ornament divider */}
+        <div className="lux-ornament">
+          <div className="lux-orn-line" />
+          <div className="lux-orn-diamond" />
+          <div className="lux-orn-line" />
+        </div>
 
         {/* Description */}
         <p className="lux-description">
-          Получите экспертный правовой анализ по любым вопросам легальности,
-          лицензирования и юрисдикции. Ответы подготовлены опытными юридическими
-          специалистами с международной практикой.
+          Профессиональная правовая экспертиза по вопросам лицензирования,
+          юрисдикции и международного права. Ответы верифицированы
+          сертифицированными юристами.
         </p>
 
         {/* Suggestions label */}
@@ -85,6 +77,9 @@ export function LegalityPage() {
           ))}
         </div>
 
+        {/* Thin section divider */}
+        <div className="lux-section-line" />
+
         {/* Input area */}
         <div className="lux-input-wrap">
           <textarea
@@ -95,32 +90,17 @@ export function LegalityPage() {
             rows={3}
           />
           <button className="lux-send" aria-label="Отправить">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M22 2L11 13"
-                stroke="#1a1409"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M22 2L15 22l-4-9-9-4 20-7z"
-                stroke="#1a1409"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M22 2L11 13" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M22 2L15 22l-4-9-9-4 20-7z" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </button>
         </div>
 
-        {/* Cost badge */}
+        {/* Cost badge — sparkle icon matching user's screenshot */}
         <div className="lux-cost-badge">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
-              fill="#C9A84C"
-            />
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="lux-sparkle">
+            <path d="M12 2l1.8 7.2 7.2 1.8-7.2 1.8L12 20l-1.8-7.2L3 11l7.2-1.8L12 2z" fill="#B8922A"/>
           </svg>
           <span>
             Стоимость этого ответа:{" "}
